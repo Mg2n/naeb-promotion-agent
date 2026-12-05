@@ -26,14 +26,61 @@ Phases 0 to 4 are the product. Phases 5 and 6 are what make it safe to sell. Do 
 
 ## Progress
 
-- [ ] Phase 0: Project setup (0.1, 0.2, 0.3)
-- [ ] Phase 1: Data model and rubric engine (1.1 to 1.4)
-- [ ] Phase 2: Data ingestion (2.1 to 2.4)
-- [ ] Phase 3: AI pipeline (3.1 to 3.5)
-- [ ] Phase 4: HR dashboard and approvals (4.1 to 4.5)
-- [ ] Phase 5: Fairness, audit and security (5.1 to 5.4)
-- [ ] Phase 6: Shadow mode and testing (6.1 to 6.3)
-- [ ] Phase 7: Pilot and launch (7.1, 7.2)
+One box per prompt. Claude Code ticks a box after writing its checkpoint in `docs/CHECKPOINTS.md`.
+
+**Phase 0: Project setup**
+
+- [ ] 0.1 Scaffold the app
+- [ ] 0.2 Connect Supabase and auth
+- [ ] 0.3 Write CLAUDE.md
+
+**Phase 1: Data model and rubric engine**
+
+- [ ] 1.1 Core tables
+- [ ] 1.2 Rubric data model
+- [ ] 1.3 Rubric templates
+- [ ] 1.4 Rubric builder screen
+
+**Phase 2: Data ingestion**
+
+- [ ] 2.1 Employee import
+- [ ] 2.2 Evidence tables and import
+- [ ] 2.3 Document uploads
+- [ ] 2.4 Employee self-submission
+
+**Phase 3: AI pipeline**
+
+- [ ] 3.1 Eligibility check
+- [ ] 3.2 AI client and anonymizer
+- [ ] 3.3 Evidence extraction
+- [ ] 3.4 Scoring
+- [ ] 3.5 Recommendation and batch runner
+
+**Phase 4: HR dashboard and approvals**
+
+- [ ] 4.1 Cycle dashboard
+- [ ] 4.2 Employee case file
+- [ ] 4.3 Approval workflow
+- [ ] 4.4 Employee development report
+- [ ] 4.5 Re-run and manager input
+
+**Phase 5: Fairness, audit and security**
+
+- [ ] 5.1 Audit log
+- [ ] 5.2 Bias report
+- [ ] 5.3 Access control and data protection
+- [ ] 5.4 Arabic and RTL polish
+
+**Phase 6: Shadow mode and testing**
+
+- [ ] 6.1 Back-test (shadow mode)
+- [ ] 6.2 Consistency and robustness tests
+- [ ] 6.3 Automated test suite
+
+**Phase 7: Pilot and launch**
+
+- [ ] 7.1 Client onboarding flow
+- [ ] 7.2 Monitoring, demo data and launch checklist
 
 ---
 
@@ -53,10 +100,10 @@ Create a Next.js 15 app (App Router, TypeScript, Tailwind, ESLint) in this repo 
 Connect the app to Supabase using @supabase/ssr. Add email login for HR users with a login page, a logout button and middleware that protects every route under /app/(dashboard). Create a migration with an organizations table (id, name, created_at) and a profiles table (id = auth user id, organization_id, full_name, role: 'hr_admin' | 'manager' | 'committee' | 'viewer'). Enable Row Level Security so users only see rows from their own organization.
 ```
 
-**Prompt 0.3: Write CLAUDE.md**
+**Prompt 0.3: Expand CLAUDE.md**
 
 ```text
-Write a CLAUDE.md at the repo root that explains: what the product does (promotion-readiness assistant, AI recommends, humans decide), the stack, folder structure, coding conventions, and these hard rules: (1) the AI never makes a final decision, (2) every AI score must cite evidence ids, (3) personal attributes (name, gender, nationality, age, photo) are never sent to the scoring step, (4) every AI call and human decision is written to an audit log, (5) all data access goes through RLS by organization. Point to docs/BUILD_PLAN.md as the build plan. Keep it under 120 lines.
+Expand the existing CLAUDE.md at the repo root (keep its build-plan, checkpoint and hard-rules sections exactly) so it also explains: what the product does (promotion-readiness assistant, AI recommends, humans decide), the stack, folder structure, coding conventions, and these hard rules: (1) the AI never makes a final decision, (2) every AI score must cite evidence ids, (3) personal attributes (name, gender, nationality, age, photo) are never sent to the scoring step, (4) every AI call and human decision is written to an audit log, (5) all data access goes through RLS by organization. Keep it under 150 lines.
 ```
 
 ---
@@ -267,7 +314,7 @@ Add error tracking (Sentry), uptime checks, and an alert when an AI run fails or
 
 ## How to run the prompts
 
-- **One prompt per step.** Paste a prompt, let Claude Code finish, run the app, and check the result before the next prompt. Commit after each prompt that works, and tick it off in the Progress list above.
+- **One prompt per step.** Paste a prompt, let Claude Code finish, run the app, and check the result before the next prompt. Claude Code writes a checkpoint, ticks the box, commits, tags and pushes after every prompt (rules in `CLAUDE.md`).
 - **Expect follow-ups.** The 30 prompts are the main steps. Plan for 2 to 4 short fix-up messages after most of them ("the import fails on Arabic column names"); that is normal.
 - **Keep CLAUDE.md current.** When a decision changes (a new table, a new rule), ask Claude Code to update CLAUDE.md so later prompts follow it.
 - **Use fake data until Phase 5 is done.** No real employee data enters the system before the audit log, RLS tests and encryption are in place.

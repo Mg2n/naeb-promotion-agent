@@ -9,6 +9,7 @@ It checks each employee against the company's own promotion rubric, cites eviden
 Planning. The app has not been scaffolded yet.
 
 - Build plan (8 phases, 30 prompts): [docs/BUILD_PLAN.md](docs/BUILD_PLAN.md)
+- Checkpoints after each prompt: [docs/CHECKPOINTS.md](docs/CHECKPOINTS.md)
 - Next step: Prompt 0.1 in the build plan
 
 ## Planned stack
