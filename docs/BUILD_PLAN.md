@@ -32,7 +32,7 @@ One box per prompt. Claude Code ticks a box after writing its checkpoint in `doc
 
 - [ ] 0.1 Scaffold the app
 - [ ] 0.2 Connect Supabase and auth
-- [ ] 0.3 Write CLAUDE.md
+- [ ] 0.3 Expand CLAUDE.md
 
 **Phase 1: Data model and rubric engine**
 
