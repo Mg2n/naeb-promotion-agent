@@ -39,6 +39,65 @@ One entry per build-plan prompt, newest first. Claude Code adds an entry after e
 
 <!-- New entries go below this line, newest first. -->
 
+## Prompt 0.2: Connect Supabase and auth
+
+- **Date:** 2026-12-05
+- **Status:** Partial (code done and tested locally; not yet run against a real Supabase project)
+- **Commit / tag:** see tag / checkpoint-0.2
+
+**What was built**
+- Supabase connection with `@supabase/ssr` (server-side clients only; keys are never sent to the browser).
+- Email and password login page at `/login`, a sign-out button, and a placeholder dashboard at `/dashboard` (in `app/(dashboard)`).
+- `middleware.ts` refreshes the session on every request and sends signed-out users to `/login?next=...`. It is deny-by-default: only `/` and `/login` are public, so every page in `app/(dashboard)` (and any new page) needs a login. Signed-in users who open `/login` go to `/dashboard`.
+- The dashboard layout checks the user again and shows their organization name, name and role. If the user has no profile row, it shows a "not linked to an organization" message instead of the page.
+- Migration creating `organizations` and `profiles`, with Row Level Security so users only see their own organization.
+- All new text is in English and Arabic.
+
+**Files added or changed**
+- `lib/supabase/env.ts`: reads `SUPABASE_URL` / `SUPABASE_ANON_KEY`, with a clear error if missing.
+- `lib/supabase/server.ts`: `createClient()` for server components and server actions (acts as the user, so RLS applies).
+- `lib/supabase/middleware.ts`: `updateSession()`, the public path list, `LOGIN_PATH`, `HOME_AFTER_LOGIN`.
+- `lib/supabase/types.ts`: `UserRole`, `Organization`, `Profile`.
+- `middleware.ts`: runs `updateSession` on every route except static files.
+- `app/login/page.tsx`, `app/login/LoginForm.tsx`, `app/login/actions.ts`: login form and the `login` / `logout` server actions. The `next` redirect only accepts same-site paths.
+- `app/(dashboard)/layout.tsx`, `app/(dashboard)/dashboard/page.tsx`: protected layout and placeholder dashboard.
+- `components/LogoutButton.tsx`. `app/page.tsx`: adds an "HR sign in" link.
+- `supabase/migrations/20261205120000_organizations_and_profiles.sql`: `user_role` enum, `organizations`, `profiles`, `current_organization_id()` helper, RLS policies.
+- `messages/en.json`, `messages/ar.json`: `Login` and `Dashboard` text. `README.md`: database setup and how to add a test HR user. `.env.example`: note on publishable keys.
+
+**How to test it**
+1. Create a Supabase project for Naeb. Put its URL and anon (or publishable) key in `.env.local`.
+2. Run `supabase/migrations/20261205120000_organizations_and_profiles.sql` in the Supabase SQL editor.
+3. Add a user (Authentication > Users > Add user, auto-confirm), then link it with the SQL in `README.md` > Database.
+4. `npm run dev`, open http://localhost:3000/dashboard: you are sent to `/login`.
+5. Sign in: you land on `/dashboard` with your organization name and role in the header. Try a wrong password: you see an error.
+6. Click Sign out: you are back on `/login`, and `/dashboard` redirects again.
+
+**Checks run**
+- Lint: pass · Type check: pass · `npm run build`: pass · `npm run dev`: starts.
+- Routes (with placeholder env values): `/` 200, `/login` 200, `/dashboard` 307 to `/login?next=%2Fdashboard`, unknown pages also 307 to login; `/login` in Arabic renders `dir="rtl"`.
+- Migration and RLS tested in PGlite (Postgres 17 in WebAssembly) with a stand-in `auth` schema: migration applies; org A user sees 1 org and 2 profiles, org B user sees 1 and 1; a user can change their own `full_name` but not their `role`; nobody can edit another user's row or insert organizations; a user with no profile sees nothing; `anon` is denied. This test script is not in the repo yet (Prompt 5.3 adds proper RLS tests).
+- Not run: real login against Supabase, migration on a real Supabase project.
+
+**Decisions made**
+- Env var names stay as in `.env.example` (no `NEXT_PUBLIC_` prefix). All Supabase calls run on the server. If a later prompt needs a browser client, add `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+- Use `supabase.auth.getClaims()` (verifies the JWT) on the server, never `getSession()`.
+- Routes are protected by default; add a path to `PUBLIC_PATHS` in `lib/supabase/middleware.ts` only when it must be public (e.g. the employee self-submission link in 2.4).
+- No public sign-up. Profiles are created by NaebAI staff or hr_admin, never by the user, so nobody can choose their own organization or role.
+- RLS pattern for every later table: `organization_id = (select public.current_organization_id())`.
+- For now, signed-in users can only update `profiles.full_name`. All other writes to these two tables use the service role until hr_admin screens exist.
+
+**Known issues / to do**
+- No Supabase project for Naeb exists yet, so the migration has not been applied and login has not been tested end to end. The four existing projects in the account are for other apps and were not touched.
+- The middleware throws if `SUPABASE_URL` / `SUPABASE_ANON_KEY` are missing, so `npm run dev` needs `.env.local` filled in from now on.
+- No password reset or invite flow yet (onboarding in 7.1 covers invites).
+- PostCSS audit warning from 0.1 still open.
+
+**Fixes after review**
+- 
+
+**Next:** Finish 0.2 (create the project, apply the migration, test login), then Prompt 0.3: Expand CLAUDE.md
+
 ## Prompt 0.1: Scaffold the app
 
 - **Date:** 2026-12-05

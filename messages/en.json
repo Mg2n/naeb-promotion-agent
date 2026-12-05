@@ -11,11 +11,37 @@
     "ready": "Ready",
     "readyIn6Months": "Ready in 6 months",
     "notYet": "Not yet",
-    "humanDecides": "The AI recommends. A manager or HR committee always makes the final decision."
+    "humanDecides": "The AI recommends. A manager or HR committee always makes the final decision.",
+    "signIn": "HR sign in"
   },
   "LanguageSwitcher": {
     "label": "Language",
     "en": "English",
     "ar": "العربية"
+  },
+  "Login": {
+    "title": "Sign in",
+    "subtitle": "For HR teams, managers and committee members.",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "errors": {
+      "missingFields": "Enter your email and password.",
+      "invalidCredentials": "Wrong email or password."
+    }
+  },
+  "Dashboard": {
+    "appName": "Naeb Promotion Agent",
+    "title": "Dashboard",
+    "placeholder": "Promotion cycles will appear here.",
+    "logout": "Sign out",
+    "noProfile": "Your account is not linked to an organization yet. Ask your NaebAI contact to add you.",
+    "roles": {
+      "hr_admin": "HR admin",
+      "manager": "Manager",
+      "committee": "Committee",
+      "viewer": "Viewer"
+    }
   }
 }

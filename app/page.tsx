@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
@@ -39,6 +40,13 @@ export default async function Home() {
         <p className="border-s-4 border-foreground/30 ps-4 text-sm opacity-80">
           {t("humanDecides")}
         </p>
+
+        <Link
+          href="/login"
+          className="self-start rounded-md bg-foreground px-4 py-2 font-medium text-background"
+        >
+          {t("signIn")}
+        </Link>
       </main>
     </div>
   );
