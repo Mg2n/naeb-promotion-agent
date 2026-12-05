@@ -1,0 +1,21 @@
+{
+  "Metadata": {
+    "title": "Naeb Promotion Agent",
+    "description": "Promotion-readiness assistant for HR teams. The AI recommends; humans decide."
+  },
+  "Home": {
+    "badge": "Under construction",
+    "title": "Naeb Promotion Agent",
+    "tagline": "Check every employee against your own promotion rubric, with evidence behind every score.",
+    "recommendationsTitle": "Recommendations",
+    "ready": "Ready",
+    "readyIn6Months": "Ready in 6 months",
+    "notYet": "Not yet",
+    "humanDecides": "The AI recommends. A manager or HR committee always makes the final decision."
+  },
+  "LanguageSwitcher": {
+    "label": "Language",
+    "en": "English",
+    "ar": "العربية"
+  }
+}
